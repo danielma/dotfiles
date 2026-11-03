@@ -30,31 +30,41 @@ each finding and how (or whether) to communicate it. So:
    ("what happens if this fails?"), silently swallowed errors,
    `update` vs `update!`, non-idempotent jobs, missing transactions,
    `Time.now` vs `Time.current`, races.
-2. **Scope.** Did the agent wander? Judge out-of-scope changes this way:
+2. **Seams and responsibility.** Daniel cares about this **a lot**. At
+   each seam the change touches (caller ↔ callee, module ↔ module,
+   component ↔ hook), is it unambiguous who owns what? Flag:
+   - callers re-checking conditions the callee already handles or
+     should handle
+   - the same validation, nil check, auth check, or error handling done
+     on both sides of a seam
+   - contracts (names, signatures, return values) that leave the caller
+     guessing what it must handle
+   Name the side that should own the responsibility.
+3. **Scope.** Did the agent wander? Judge out-of-scope changes this way:
    - small, related, in its own commit (especially a preparatory
      refactor — "make the change easy, then make the easy change") →
      fine, often good
    - unrelated, or tangled into a commit with the main change →
      flag; blocking when tangled
-3. **Off the beaten path.** Did the agent build something whole cloth
+4. **Off the beaten path.** Did the agent build something whole cloth
    when an already-installed library, an existing helper, or an
    established pattern in the codebase would do? Name the existing
    thing.
-4. **Understanding vs. solution.** Agents often understand the problem
+5. **Understanding vs. solution.** Agents often understand the problem
    correctly and then pick a convoluted solution. Ask whether there's a
    simpler, more conventional shape.
-5. **Readability and style** — see `dma:code-like-me`. Key points:
+6. **Readability and style** — see `dma:code-like-me`. Key points:
    guard clauses / early returns (prefer `if/else`), mixed `if`/`unless`
    or mixed-polarity conditions, needless indirection, negative boolean
    names, scattered nil checks, `useEffect`-synced state, `any`/`as`.
-6. **Commits.** Each commit should change one thing; refactors separate
+7. **Commits.** Each commit should change one thing; refactors separate
    from behavior changes; subject in Daniel's format; body explains
    *why*. Flag a commit whose message misdescribes its diff.
-7. **Hygiene.** Leftover debugging, commented-out code, disabled lint
+8. **Hygiene.** Leftover debugging, commented-out code, disabled lint
    rules, unnecessary new dependencies.
-8. **Performance and security** where relevant: N+1s, loading all
+9. **Performance and security** where relevant: N+1s, loading all
    records into Ruby, blocking web workers, open redirects, auth gaps.
-9. **Tests.** "OK" is good enough for agent-written tests — they're
+10. **Tests.** "OK" is good enough for agent-written tests — they're
    cheap to rewrite. Flag tests that are wrong, misleading (would pass
    even if the code were broken), or missing for an important path. Do
    not nitpick test style.
@@ -63,7 +73,8 @@ each finding and how (or whether) to communicate it. So:
 
 - **blocking** — a bug, a correctness or security risk, a misleading
   test or commit, or scope creep tangled into the main change.
-- **consider** — a meaningfully better approach exists (an existing
+- **consider** — unclear or duplicated responsibility across a seam
+  (blocking if it causes a bug), a meaningfully better approach exists (an existing
   library or helper, a simpler design), or a structural readability
   problem.
 - **nit** — style preferences (trailing conditionals, naming), minor
