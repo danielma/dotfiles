@@ -10,6 +10,26 @@ serves that. When a rule here conflicts with an established convention
 in the file or repo you're editing, follow the repo and mention the
 conflict.
 
+## Seams between code
+
+Daniel cares about this **a lot**. Every seam (caller ↔ callee, module
+↔ module, component ↔ hook, client ↔ API) should make it unambiguous
+which side is responsible for what.
+
+- **The called code owns its own preconditions.** A caller should not
+  re-check conditions the callee already has to handle. If every caller
+  writes `if user.present? && user.active?` before calling `notify`,
+  that check belongs inside `notify` (or in its return value).
+- **Decide each responsibility once.** Validation, nil handling,
+  authorization, formatting, error handling: pick the one place that
+  owns it, and don't let it leak into neighbors. Normalize nil at the
+  boundary instead of scattering checks.
+- **Make the contract visible.** Names, signatures, types, and return
+  values (e.g. a Result) should tell the caller what it can rely on and
+  what it must handle, without reading the implementation.
+- When you notice duplicated checks across a seam, treat that as a
+  design problem to fix, not a pattern to copy.
+
 ## Conditionals
 
 - **No guard clauses or early returns.** Use `if {} else {}`. This is a
@@ -55,8 +75,6 @@ conflict.
   hand, a way to switch between related users, etc.).
 - **Avoid indirection that makes the reader follow a call** for no
   benefit. A one-use `before_action` can usually be inlined.
-- **Check for nil/null in as few places as possible.** Normalize at the
-  boundary instead of scattering checks.
 
 ## Ruby / Rails
 
