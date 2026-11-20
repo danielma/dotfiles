@@ -2,6 +2,7 @@
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export RIPGREP_CONFIG_PATH="${RIPGREP_CONFIG_PATH:-$HOME/.dotfiles/ripgrep/config}"
 export PNPM_HOME="${PNPM_HOME:-$HOME/Library/pnpm}"
+export PLANNOTATOR_BROWSER="${PLANNOTATOR_BROWSER:-$HOME/.dotfiles/bin/plannotator-herdr}"
 
 # Find Homebrew before relying on it to locate versioned formulae. The fallback
 # locations cover its standard Apple Silicon and Intel installations.

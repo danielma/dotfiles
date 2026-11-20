@@ -1,0 +1,51 @@
+#!/usr/bin/env ruby
+# PLANNOTATOR_BROWSER handler: show a Plannotator session in terminal-browser,
+# in a Herdr.app split beside the agent that started it. Outside Herdr.app,
+# open the session in the default browser.
+
+require "json"
+require "open3"
+
+def herdr_app(*args)
+  output, status = Open3.capture2("herdr-app", *args)
+  status.success? ? JSON.parse(output) : {}
+end
+
+def alive?(pid)
+  Process.kill(0, pid)
+  true
+rescue Errno::ESRCH
+  false
+end
+
+url = ARGV.fetch(0)
+plannotator = Process.ppid
+agent_terminal = ENV["HC_TERMINAL_ID"].to_s
+
+if agent_terminal.empty?
+  system("open", url)
+else
+  agent_pane = herdr_app("ls")
+    .fetch("spaces", [])
+    .flat_map { |space| space["tabs"] }
+    .flat_map { |tab| tab["terminals"] }
+    .find { |terminal| terminal["terminal"] == agent_terminal }
+    &.fetch("pane")
+
+  opened = herdr_app(
+    "do", "pane.split",
+    JSON.generate(direction: "right", pane: agent_pane, argv: ["terminal-browser", "open", url])
+  )
+
+  if opened["terminal"]
+    watcher = fork do
+      [$stdin, $stdout, $stderr].each { |io| io.reopen(File::NULL) }
+      sleep 1 while alive?(plannotator)
+      system("hc", "kill", opened["terminal"])
+      system("hc", "rm", opened["terminal"])
+    end
+    Process.detach(watcher)
+  else
+    warn "plannotator-herdr: could not open a pane: #{opened.inspect}"
+  end
+end
