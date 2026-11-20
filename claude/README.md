@@ -7,6 +7,9 @@
 - Recommend updates to my user settings (CLAUDE.md) as you learn things about me
 - Recommend updates to project settengs (CLAUDE.md) as you learn things about our current project
 - I use the zsh shell
+- I use Herdr.app (`hc`, `herdr-app`), not the Herdr TUI (`herdr`). Third-party "Herdr"
+  integrations usually target the TUI, and Herdr.app terminals report themselves as Ghostty
+  (`TERM_PROGRAM=ghostty`), so check which one a tool supports before relying on it
 
 # Ideals
 
