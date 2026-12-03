@@ -1,8 +1,8 @@
 {
   "place": "none",
-  "title": "Tabs",
+  "title": "Herdr tabs with custom panels",
   "cloned_from": {
-    "name": "tabs",
-    "version": "0.1.12"
+    "name": "sheet-tabs",
+    "version": "0.1.20"
   }
 }
