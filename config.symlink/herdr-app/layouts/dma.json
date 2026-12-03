@@ -307,7 +307,17 @@
           },
           "window_drag": true,
           "content": {
-            "mod": "dma-tabs"
+            "mod": "sheet-tabs"
+          }
+        },
+        {
+          "id": "custom-panel-tabs",
+          "type": "block",
+          "size": {
+            "px": 30
+          },
+          "content": {
+            "mod": "dma-panels"
           }
         },
         {
