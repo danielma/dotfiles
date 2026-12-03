@@ -4,8 +4,8 @@
 #include "debug.h"
 #include "action_layer.h"
 
-#define QWRT 0 // colemak layer (customized)
-#define CLMK 1 // qwerty layer
+#define CLMK 0 // Colemak-DH (default)
+#define QWRT 1 // QWERTY
 #define SYMB 2 // symbols
 #define NUMP 3 // numpad
 #define MOTI 4 // motion
@@ -20,7 +20,7 @@ enum custom_keycodes {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // If it accepts an argument (i.e, is a function), it doesn't need KC_.
 // Otherwise, it needs KC_*
-/* Keymap 0: Colemak-DH(M) layer
+/* Keymap 0: Colemak-DH layer (default)
  *
  * ╭────────┬──────┬──────┬──────┬──────┬──────┬──────╮ ╭──────┬──────┬──────┬──────┬──────┬──────┬────────╮
  * │ `      │   1  │   2  │   3  │   4  │   5  │ QWRT │ │ NUMP │   6  │   7  │   8  │   9  │   _  │   =    │
@@ -51,7 +51,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                                         KC_MUTE,       /**/ KC_MPRV,
                                                LSFT_T(KC_BSPC),KC_DEL,  _______,       /**/ _______,      KC_ENT, KC_SPC
 ),
-/* Keymap 1: Basic layer
+/* Keymap 1: QWERTY layer
  *
  * ╭────────┬──────┬──────┬──────┬──────┬──────┬──────╮ ╭──────┬──────┬──────┬──────┬──────┬──────┬────────╮
  * │ `      │   1  │   2  │   3  │   4  │   5  │ CLMK │ │ NUMP │   6  │   7  │   8  │   9  │   _  │   =    │
@@ -72,7 +72,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *                               │ /SFT │      │      │ │      │        │      │
  *                               ╰──────┴──────┴──────╯ ╰──────┴────────┴──────╯
  */
-[QWRT] = LAYOUT_ergodox_pretty(  // layer 0 : default
+[QWRT] = LAYOUT_ergodox_pretty(
   KC_GRV,  KC_1,        KC_2,     KC_3,    KC_4,    KC_5,    DF(CLMK),    /**/ TG(NUMP),    KC_6,   KC_7,    KC_8,          KC_9,   KC_UNDS,   KC_EQL,
   KC_TAB,  KC_Q,        KC_W,     KC_E,    KC_R,    KC_T,    LGUI(KC_SPC),/**/ OS_HYPR,     KC_Y,   KC_U,    KC_I,          KC_O,   KC_P,      KC_MINUS,
   KC_ESC,  KC_A,        KC_S,     KC_D,    KC_F,    KC_G,                 /**/              KC_H,   KC_J,    KC_K,          KC_L,   MCR_0,     KC_QUOT,
