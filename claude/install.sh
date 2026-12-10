@@ -2,7 +2,8 @@
 #
 # Claude Code
 #
-# Sets up Claude Code: installs CLI, symlinks commands and global CLAUDE.md
+# Sets up Claude Code: installs CLI, symlinks commands and global CLAUDE.md,
+# and installs the mods in mods/
 
 CLAUDE_DIR="$HOME/.claude"
 CLAUDE_SRC="$(cd "$(dirname "$0")" && pwd)"
@@ -33,5 +34,15 @@ else
   ln -s "$CLAUDE_SRC/README.md" "$CLAUDE_DIR/CLAUDE.md"
   echo "  Linked CLAUDE.md"
 fi
+
+# Install the mods in mods/ from this folder as a marketplace. Claude Code reads
+# a folder marketplace's plugins in place, so edits here need only /reload-plugins
+if claude plugin marketplace list 2>/dev/null | grep -q "dotfiles"; then
+  echo "  dotfiles marketplace already added"
+else
+  claude plugin marketplace add "$CLAUDE_SRC"
+fi
+
+claude plugin install chat-messages@dotfiles
 
 exit 0

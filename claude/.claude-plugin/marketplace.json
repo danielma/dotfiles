@@ -1,0 +1,12 @@
+{
+  "name": "dotfiles",
+  "owner": { "name": "Daniel Ma" },
+  "metadata": { "description": "Claude Code mods kept in my dotfiles" },
+  "plugins": [
+    {
+      "name": "chat-messages",
+      "source": "./mods/chat-messages",
+      "description": "Draws prompts as boxes and keeps reply prose to a readable width in the terminal"
+    }
+  ]
+}

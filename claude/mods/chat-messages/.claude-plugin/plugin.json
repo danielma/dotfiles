@@ -1,0 +1,5 @@
+{
+  "name": "chat-messages",
+  "version": "0.1.0",
+  "description": "Draws prompts as boxes and keeps reply prose to a readable width in the terminal"
+}
