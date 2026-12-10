@@ -12,6 +12,10 @@
   (`TERM_PROGRAM=ghostty`), so check which one a tool supports before relying on it
 - `herdr-todo` (in `$PATH`) prints the current Herdr space's todo list; `herdr-todo path` gives
   the Markdown checklist file to edit. Sub-agents started with `hc run` share their parent's list
+- When you start an agent with `hc run`, give it its own tab right away with
+  `herdr-app do terminal.keep --terminal <address> --place tab`. I don't like Herdr's peek
+  (modal) view for sub-agents; tabs are good. Right after `hc run` the app may not see the
+  terminal yet, so retry briefly if it says "no running terminal"
 
 # Ideals
 
