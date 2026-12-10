@@ -115,6 +115,11 @@ which side is responsible for what.
 Small, well-factored commits that change one thing. Separate refactors
 from behavior changes.
 
+"One thing" means one change, not one file type. A dependency bump,
+config, or QA fixture that exists only to enable one change belongs in
+that change's commit. Split something out only when it stands on its
+own and a reader would want to `git blame` it separately.
+
 **Subject:** `type(Scope): lowercase subject`, no trailing period,
 around 50 characters. Imperative or declarative.
 
