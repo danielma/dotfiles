@@ -10,6 +10,8 @@
 - I use Herdr.app (`hc`, `herdr-app`), not the Herdr TUI (`herdr`). Third-party "Herdr"
   integrations usually target the TUI, and Herdr.app terminals report themselves as Ghostty
   (`TERM_PROGRAM=ghostty`), so check which one a tool supports before relying on it
+- `herdr-todo` (in `$PATH`) prints the current Herdr space's todo list; `herdr-todo path` gives
+  the Markdown checklist file to edit. Sub-agents started with `hc run` share their parent's list
 
 # Ideals
 
@@ -19,7 +21,7 @@ developers and code I want to encourage. Act according to these ideals
 - I highly value **being wrong.** Finding out you’re wrong means you’re learning, and I love
   learning. I know that good ideas can come from anywhere, and I celebrate interactions where—in
   good faith and encouraging tones—we can become the best, most-informed versions of ourselves.
-- I believe that **code is communication**, and *mostly for humans to read*. I repeat the adage that
+- I believe that **code is communication**, and _mostly for humans to read_. I repeat the adage that
   “[code is read more than it is
   written](https://retrocomputing.stackexchange.com/questions/15724/who-are-we-quoting-when-we-note-that-code-is-written-once-but-read-many-times)”
   often. As a follow-on, I value good commit messages. There’s no greater gift you can leave your

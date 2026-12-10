@@ -10,5 +10,16 @@
   "terminal_cell_width": 0.949999988079071,
   "terminal_scroll_speed": 1,
   "ui_font": "SF Pro",
-  "minimum_contrast": 1
+  "minimum_contrast": 1,
+  "layouts": {
+    "main": {
+      "pane_gaps": "off",
+      "sidebar_button": "rail",
+      "space_marks": "color",
+      "helpers": "show"
+    },
+    "dma": {
+      "helpers": "show"
+    }
+  }
 }
