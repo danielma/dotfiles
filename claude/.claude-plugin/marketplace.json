@@ -1,8 +1,17 @@
 {
   "name": "dotfiles",
-  "owner": { "name": "Daniel Ma" },
-  "metadata": { "description": "Claude Code mods kept in my dotfiles" },
+  "owner": {
+    "name": "Daniel Ma"
+  },
+  "metadata": {
+    "description": "My Claude Code plugins and mods, kept in my dotfiles"
+  },
   "plugins": [
+    {
+      "name": "dma",
+      "source": "./plugins/dma",
+      "description": "Write and review code the way Daniel does"
+    },
     {
       "name": "chat-messages",
       "source": "./mods/chat-messages",
