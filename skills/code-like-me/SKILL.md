@@ -134,6 +134,7 @@ Types (not strict Conventional Commits):
 | `cleanup` / `simplify` / `rename` | tidying, removing complexity, renames |
 | `chore` | deps, config, tooling |
 | `test` | test-only changes |
+| `docs` | documentation-only changes (READMEs, decision records, CLAUDE.md) |
 | `perf`, `security` | as named |
 
 **Scope:** prefer a code identifier — a class, component, or method:
